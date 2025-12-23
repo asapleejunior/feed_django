@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="form-section">
+    {% include 'form.html' with action=request.path %}
+</section>
+
+<section class="messages-section">
+    <div class="message-card detail-message">
+        <div class="user-avatar">
+            <span>{{ message.user.username|slice:":2"|upper }}</span>
+        </div>
+        <div class="message-body">
+            <div class="message_header">
+                <span class="message_username">{{ message.user.username }}</span>
+                <span class="message_created_at">{{ message.created_at|date:"d M Y H:i" }}</span>
+            </div>
+            <div class="message_content">{{ message.content }}</div>
+        </div>
+    </div>
+
+    {% if comments %}
+    <div class="comments-section">
+        <h3 class="comments-header">💬 Réponses ({{ comments|length }})</h3>
+        {% for comment in comments %}
+        <div class="message-card comment-card">
+            <div class="user-avatar">
+                <span>{{ comment.user.username|slice:":2"|upper }}</span>
+            </div>
+            <div class="message-body">
+                <div class="message_header">
+                    <span class="message_username">{{ comment.user.username }}</span>
+                    <span class="message_created_at">{{ comment.created_at|date:"d M Y H:i" }}</span>
+                </div>
+                <div class="message_content">{{ comment.content }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">💭</div>
+        <p class="empty-text">Aucune réponse pour le moment</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

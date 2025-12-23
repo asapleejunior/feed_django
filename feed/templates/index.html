@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="form-section">
+    {% include 'form.html' with action='/' %}
+</section>
+
+<section class="messages-section">
+    {% if messages %}
+    {% for message in messages %}
+    {% include 'message.html' with message=message %}
+    {% endfor %}
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p class="empty-text">Aucun message pour le moment</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

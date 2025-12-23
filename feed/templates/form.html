@@ -1,0 +1,7 @@
+<form action="{{ action }}" method="POST">
+    {% csrf_token %}
+    <div class="input-wrapper">
+        <input type="text" name="content" placeholder="Quoi de neuf aujourd'hui ?" required maxlength="200" />
+    </div>
+    <input type="submit" value="Publier" />
+</form>

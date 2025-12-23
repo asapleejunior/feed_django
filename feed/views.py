@@ -1,0 +1,29 @@
+from django.http import HttpResponse
+from django.shortcuts import render
+from datetime import datetime
+from feed.models import Message
+
+# Create your views here.
+def index(request):
+    if request.method == 'POST':
+        content = request.POST.get('content')
+        user = request.user
+        Message.objects.create(content=content, user=user)
+
+    context = {}
+    #Récupérer tous les messages de la base de données
+    context['messages'] = Message.objects.order_by('-created_at')
+    return render(request, 'index.html' , context=context)
+
+
+def details(request, id):
+    if request.method == 'POST':
+        content = request.POST.get('content')
+        user = request.user
+        parent_message = Message.objects.get(id=id)
+        Message.objects.create(content=content, user=user, response_to=parent_message)
+    
+    context = {}
+    context['message'] = Message.objects.get(id=id)
+    context['comments'] = Message.objects.filter(response_to=id)
+    return render(request, 'details.html', context=context)
